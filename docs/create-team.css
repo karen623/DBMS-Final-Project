@@ -1,0 +1,225 @@
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{font-family:Arial,'Noto Sans TC',sans-serif;margin:0;background:#faf7f2;color:#333}
+.topbar{height:64px;background:#fff;border-bottom:1px solid #e6ddd3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:10}
+.logo-link{text-decoration:none}
+.logo-img{height:40px;width:auto;display:block;object-fit:contain}
+.actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.avatar-btn{background:transparent;border:1px solid transparent;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:18px}
+.icon-btn:hover,.avatar-btn:hover{background:#f5f0ea}
+.avatar-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+
+.create-layout{max-width:980px;margin:0 auto;padding:28px 20px 42px}
+.main-panel{background:#fff;border:1px solid #d8c7b6;border-radius:8px;padding:30px;box-shadow:0 12px 28px rgba(70,52,36,.06)}
+.page-heading{border-bottom:1px solid #eadfd2;margin-bottom:24px;padding-bottom:20px}
+.page-heading h1{margin:4px 0 8px;color:#4f3827;font-size:30px}
+.page-heading p{margin:0;color:#7b6a59;line-height:1.6}
+.eyebrow{color:#a17851;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+.create-form{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px}
+.create-form label{display:flex;flex-direction:column;gap:7px;font-weight:700;color:#3f342c}
+.create-form label.full,.create-form .full{grid-column:1 / -1}
+.create-form .check-row{flex-direction:row;align-items:center}
+.create-form .check-row input{width:auto}
+.create-form input,.create-form textarea,.create-form select{width:100%;border:1px solid #d9d3ce;border-radius:8px;padding:12px;font:inherit;background:#fff}
+.create-form input:focus,.create-form textarea:focus,.create-form select:focus{outline:2px solid #d9a037;border-color:#d9a037}
+
+.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-heading h2{margin:0;color:#4f3827}
+.section-heading p{margin:5px 0 0;color:#7b6a59;font-size:14px;line-height:1.5}
+.contest-picker{border:1px solid #d7e2ec;border-radius:10px;padding:16px;background:#f8fbff}
+.contest-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;max-height:260px;overflow:auto;padding-right:4px}
+.contest-option{border:1px solid #dbe7ef;background:#fff;border-radius:8px;padding:11px 12px;text-align:left;cursor:pointer;color:#333}
+.contest-option:hover{border-color:#9bb8cf;background:#f7fbff}
+.contest-option.selected{border-color:#d4a448;background:#fff7ec;box-shadow:0 0 0 2px rgba(212,164,72,.18)}
+.contest-option strong{display:block;color:#3f342c;line-height:1.35}
+.contest-option span{display:block;color:#7b6a59;font-size:13px;margin-top:4px}
+
+.questions-section{border:1px solid #eadfd2;border-radius:10px;padding:14px;background:#fffdf9}
+.questions-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.questions-heading h3{margin:0;color:#4f3827}
+.questions-heading p{margin:5px 0 0;color:#7b6a59;font-size:14px}
+.add-question-btn{width:38px;height:38px;border-radius:50%;border:1px solid #d7b67f;background:#d7b67f;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.questions-list{display:flex;flex-direction:column;gap:10px}
+.question-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.question-row input{min-width:0}
+.remove-question{width:36px;height:36px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:18px}
+
+.form-actions{grid-column:1 / -1;display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+.btn{padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+.btn.primary{background:#d7b67f;color:#fff}
+.btn.outline{background:#fff;border:1px solid #ddd;color:#333}
+.empty-note{color:#8a735e;font-size:14px;padding:10px}
+
+.notification-card{max-width:520px}
+.notification-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.notification-item{border:1px solid #eee;border-radius:8px;background:#fff;padding:10px}
+.notification-item.unread{border-color:#d4b283;background:#fff8ef}
+.notification-item strong{display:block;color:#3f342c;line-height:1.4}
+.notification-item span{display:block;color:#7b6a59;font-size:13px;margin-top:5px}
+
+@media (max-width: 760px){
+  .create-layout{padding:18px 14px 30px}
+  .main-panel{padding:20px}
+  .create-form{grid-template-columns:1fr}
+  .contest-results{grid-template-columns:1fr;max-height:none}
+  .form-actions{flex-direction:column-reverse}
+  .form-actions .btn{width:100%}
+}
+
+@media (max-width: 560px){
+  .topbar{padding:0 12px}
+  .page-heading h1{font-size:26px}
+  .section-heading{flex-direction:column}
+  .question-row{grid-template-columns:1fr}
+  .remove-question{width:100%}
+}
+.btn.primary:hover {
+  background: #c9a06a;   /* 比原本的 #d7b67f 深一點 */
+}
+
+.btn.outline:hover {
+  background: #f5f0ea;
+  border-color: #bbb;
+}
+
+.add-question-btn:hover {
+  background: #c9a06a;
+  border-color: #c9a06a;
+}
+
+.remove-question:hover {
+  background: #fff0f0;
+  border-color: #e0a0a0;
+  color: #c0392b;
+}
+
+.icon-btn:hover,
+.avatar-btn:hover {
+  background: #ede4d8;   /* 比原本 #f5f0ea 再深一點 */
+}
+/* 在 create-team.css 中加入這段 */
+.btn,
+.icon-btn,
+.avatar-btn,
+.add-question-btn,
+.remove-question,
+.contest-option {
+  transition: background 0.6s ease, border-color 0.6s ease,
+              color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.icon-btn svg, .avatar-btn svg {
+  display: block;
+  color: #7b6a59;
+}
+
+.icon-btn:hover svg, .avatar-btn:hover svg {
+  color: #4f3827;
+}
+
+.icon-btn:hover, .avatar-btn:hover {
+  background: #f5f0ea;
+}
+
+/* =========================================
+   7. 彈出視窗 (自訂 Modal 樣式)
+   ========================================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(58, 47, 37, 0.5); /* 帶有暖色調的半透明黑底 */
+  backdrop-filter: blur(4px); /* 讓背後的網頁模糊化，增加質感 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border-radius: 20px; /* 大圓角 */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  padding: 32px 24px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 確保彈窗裡面的按鈕不會因為失去舊的 btn class 而縮水 */
+.modal-card button {
+  padding: 12px 0;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.modal-card button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+.create-team-alert-card {
+  text-align: center;
+  min-width: 320px;
+  padding: 36px 24px;
+}
+
+.create-team-alert-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.create-team-alert-icon.success {
+  background: #f3eadb;
+  color: #9a6a31;
+  border: 2px solid #d7b67f;
+}
+
+.create-team-alert-icon.error {
+  background: #fff0f0;
+  color: #c44747;
+  border: 2px solid #e09a9a;
+}
+
+.create-team-alert-card h3 {
+  margin: 0 0 12px;
+  color: #4f3827;
+  font-size: 22px;
+}
+
+.create-team-alert-card p {
+  color: #55483d;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.create-team-alert-card .btn {
+  width: 100%;
+  border-radius: 99px;
+  font-size: 16px;
+}
+
+/* 彈窗動畫特效 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

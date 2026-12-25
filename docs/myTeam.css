@@ -1,0 +1,953 @@
+/* ==========================================================================
+   控制台主視覺：隊伍管理中心 (myTeam.css) - 高質感大地色系
+   ========================================================================== */
+
+   body {
+    background-color: #fbf9f6; /* 極具質感的溫暖淺米色 */
+    color: #4f3827;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- 1. 後台管理大雙欄排版 --- */
+.layout-manage {
+    display: grid;
+    grid-template-columns: 260px 1fr; /* 左側固定控制導覽，右側無限延伸 */
+    min-height: calc(100vh - 64px);
+}
+
+/* --- 2. 左側控制側邊欄 --- */
+.manage-sidebar {
+    background-color: #f5efe6; /* 稍深的泥沙色，做出區塊階層 */
+    border-right: 1px solid #eadfd2;
+    padding: 30px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #8a735e;
+    letter-spacing: 1px;
+    padding-left: 12px;
+    text-transform: uppercase;
+}
+
+.manage-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* 側邊欄控制按鈕 */
+.menu-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 700;
+    color: #7b6a59;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    background-color: rgba(234, 223, 210, 0.5);
+    color: #4f3827;
+}
+
+.menu-item.active {
+    background-color: #ffffff;
+    color: #4f3827;
+    box-shadow: 0 4px 10px rgba(79, 56, 39, 0.05);
+    border-left: 4px solid #caa77a; /* 經典大地金點綴線 */
+}
+
+.menu-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #9b8065;
+    background: rgba(202, 167, 122, 0.12);
+    transition: all 0.2s ease;
+}
+
+.menu-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.menu-item:hover .menu-icon {
+    color: #7b5f42;
+    background: rgba(202, 167, 122, 0.18);
+}
+
+.menu-item.active .menu-icon {
+    color: #ffffff;
+    background: #caa77a;
+    box-shadow: 0 6px 14px rgba(202, 167, 122, 0.25);
+}
+
+/* --- 3. 右側主畫面區 --- */
+.manage-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.section-main-title {
+    font-size: 24px;
+    color: #4f3827;
+    margin: 0 0 24px 0;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.title-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    background: #caa77a;
+    box-shadow: 0 8px 18px rgba(202, 167, 122, 0.22);
+}
+
+.title-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* --- 4. 核心：每一個隊伍都是一個可以選的精緻框框 --- */
+.team-application-notice {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(320px, 1.2fr);
+    gap: 18px;
+    align-items: center;
+    background: linear-gradient(135deg, #fff8ec, #ffffff);
+    border: 1px solid #d4ae7a;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 16px 34px rgba(139, 103, 66, 0.09);
+}
+
+.notice-copy {
+    display: grid;
+    gap: 6px;
+}
+
+.notice-kicker {
+    width: fit-content;
+    border: 1px solid #ead7bd;
+    background: #ffffff;
+    color: #b1844b;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.notice-copy h3 {
+    margin: 0;
+    color: #4f3827;
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.notice-copy p {
+    margin: 0;
+    color: #8a735e;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.notice-list {
+    display: grid;
+    gap: 10px;
+}
+
+.notice-item {
+    width: 100%;
+    border: 1px solid #eadfd2;
+    background: rgba(255, 255, 255, 0.82);
+    color: #4f3827;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: minmax(120px, 0.8fr) minmax(180px, 1fr) max-content;
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.notice-item:hover {
+    border-color: #caa77a;
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(139, 103, 66, 0.08);
+}
+
+.notice-team {
+    font-weight: 900;
+}
+
+.notice-contest {
+    color: #8a735e;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.notice-item strong,
+.button-count {
+    background: #caa77a;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.button-count {
+    margin-left: 6px;
+    min-width: 20px;
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.teams-management-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* 自動填滿的精緻卡片盒 */
+    gap: 20px;
+    align-items: start;
+}
+
+.team-manage-card {
+    background: #ffffff;
+    border: 1px solid #e7dbcc;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 245px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(79, 56, 39, 0.045);
+    transition: all 0.2s ease;
+}
+
+.team-manage-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #d2af7c, #f0dfc5);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.team-manage-card:hover {
+    border-color: #caa77a;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(139, 103, 66, 0.12);
+}
+
+.team-manage-card:hover::before {
+    opacity: 1;
+}
+
+.team-manage-card.has-pending-applications {
+    border-color: #d4ae7a;
+    box-shadow: 0 16px 34px rgba(139, 103, 66, 0.08);
+}
+
+/* 卡片頂部：標籤與隊伍名稱 */
+.card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+/* 創立者與成員標籤顯示 */
+.role-badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+.role-badge.creator {
+    background-color: #fbf4e7;
+    color: #b08953;
+    border: 1px solid #f3e3cc;
+}
+.role-badge.member {
+    background-color: #f0f4f7;
+    color: #5c748a;
+    border: 1px solid #dce5ec;
+}
+
+.pending-badge {
+    align-self: flex-start;
+    border: 1px solid #ead7bd;
+    background: #fff8ec;
+    color: #b1844b;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.team-title {
+    margin: 0;
+    font-size: 19px;
+    color: #4f3827;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+/* 卡片中部：競賽名稱與目前人數 */
+.card-mid {
+    border-top: 1px solid #f2ece5;
+    padding-top: 14px;
+    margin-bottom: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-row {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.info-row .label {
+    color: #8a735e;
+    min-width: 76px;
+    font-weight: 800;
+}
+
+.info-row .val {
+    color: #4f3827;
+    font-weight: 800;
+}
+
+.card-bottom {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+}
+
+/* 卡片底部：「管理」按鈕導向 */
+.btn-manage-action {
+    width: 100%;
+    min-height: 48px;
+    background-color: #fffdfa;
+    border: 1px solid #caa77a;
+    color: #caa77a;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.btn-manage-action:hover {
+    background-color: #caa77a;
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(202, 167, 122, 0.28);
+}
+
+.owned-action-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 0 !important;
+    justify-content: stretch !important;
+}
+
+.btn-secondary-action {
+    min-height: 42px;
+    border: 1px solid #eadfd2;
+    background: #fffdfa;
+    color: #6f5a47;
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.btn-secondary-action:hover {
+    border-color: #caa77a;
+    color: #4f3827;
+    background: #fff8ec;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(139, 103, 66, 0.08);
+}
+
+.btn-secondary-action.has-pending {
+    border-color: #caa77a;
+    background: #fff8ec;
+    color: #4f3827;
+}
+
+.btn-secondary-action.btn-disband-team {
+    border-color: #e5c8ba;
+    background: #fff8f3;
+    color: #9a604f;
+}
+
+.btn-secondary-action.btn-disband-team:hover {
+    border-color: #c88470;
+    background: #fff0e9;
+    color: #874e40;
+}
+
+.review-teammate-btn {
+    min-height: 48px !important;
+    border-radius: 10px !important;
+    background: #fffdfa !important;
+    color: #caa77a !important;
+    border-color: #caa77a !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    padding: 11px 16px !important;
+}
+
+.review-teammate-btn:hover {
+    background: #caa77a !important;
+    color: #ffffff !important;
+}
+
+.review-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.member-review-link {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-secondary-action.approve {
+    border-color: #b9d6be;
+    color: #3f7a4c;
+    background: #f5fbf6;
+}
+
+.btn-secondary-action.reject {
+    border-color: #e3c1b9;
+    color: #a05a48;
+    background: #fff7f4;
+}
+
+.owned-team-panel {
+    grid-column: 1 / -1;
+    border: 1px solid #eadfd2;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(79, 56, 39, 0.03);
+}
+
+.owned-panel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    border-bottom: 1px solid #f0ebe5;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+}
+
+.owned-panel-head h3 {
+    margin: 4px 0 0;
+    color: #4f3827;
+    font-size: 18px;
+}
+
+.panel-eyebrow,
+.panel-count {
+    color: #9b8065;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.panel-count {
+    background: #fbf4e7;
+    border: 1px solid #f3e3cc;
+    border-radius: 999px;
+    padding: 5px 10px;
+}
+
+.local-review-card,
+.local-member-card {
+    border: 1px solid #f0ebe5;
+    background: #fbf9f6;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.local-review-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.local-review-title {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.local-review-title strong,
+.local-member-card strong {
+    color: #4f3827;
+    font-size: 15px;
+}
+
+.local-review-title span,
+.local-member-card span {
+    color: #8a735e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.local-review-main p,
+.local-member-card p {
+    margin: 6px 0;
+    color: #6f5a47;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.local-resume-box {
+    display: grid;
+    gap: 5px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #eadfd2;
+    color: #6f5a47;
+    font-size: 13px;
+}
+
+.local-review-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 90px;
+}
+
+.local-members-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.local-member-card > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.empty-text {
+    color: #8a735e;
+    font-size: 16px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.talent-search-container {
+    padding: 40px 20px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.search-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.search-hint {
+    color: #8a7a6e;
+    margin-bottom: 20px;
+}
+
+.search-box-wrapper {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-box-wrapper input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #d6c2ad;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.search-bg-icon {
+    width: 64px;
+    height: 64px;
+    stroke: #eee;
+    fill: none;
+    stroke-width: 1;
+    margin-bottom: 10px;
+}
+
+.initial-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    color: #bbb;
+}
+
+/* 讓整個搜尋頁面往右移一點，不要貼死左邊 */
+.talent-search-page {
+    width: 100%;
+}
+
+.search-main-area {
+    max-width: 1100px; /* 搜尋結果需要比一般表單更寬，避免資料過早換行 */
+}
+
+.search-header-container {
+    margin-bottom: 50px;
+}
+
+
+/* 2. 提示文字禁止換行 */
+.search-subtitle-full, .status-msg-no-wrap {
+    color: #8a7a6e;
+    margin-bottom: 25px;
+    font-size: 16px;
+    white-space: nowrap; /* 🚀 關鍵：絕對不換行 */
+    overflow: visible;   /* 確保文字長度超出時不會被切掉 */
+}
+
+/* 搜尋組：橫向排列不換行 */
+.search-input-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.search-input-group input {
+    width: 400px; /* 固定寬度防止縮小 */
+    padding: 12px 18px;
+    border: 1px solid #d6c2ad;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* 3. 搜尋組長度拉長 */
+.search-input-group-expanded {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%; /* 填滿 parent */
+    margin-bottom: 30px;
+}
+
+.search-input-group-expanded input {
+    flex: 1; /* 🚀 關鍵：讓輸入框自動吃掉所有剩餘寬度，變得很長 */
+    min-width: 450px; /* 確保在小螢幕也有一定長度 */
+    padding: 12px 20px;
+    border: 1px solid #d6c2ad;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #fdfaf7; /* 淡淡的底色增加質感 */
+}
+
+/* 🚀 仿照圖 2 的按鈕樣式 */
+.search-control-row {
+    display: grid;
+    grid-template-columns: minmax(520px, 1fr) max-content;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 26px;
+}
+
+.search-control-row input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 20px;
+    border: 1px solid #d6c2ad;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #fdfaf7;
+    box-sizing: border-box;
+}
+
+.search-filter-tabs {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border: 1px solid #eadfd2;
+    border-radius: 10px;
+    background: #fbf9f6;
+}
+
+.search-filter-btn {
+    border: 0;
+    background: transparent;
+    color: #7a6654;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.search-filter-btn.active {
+    background: #caa77a;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(202, 167, 122, 0.22);
+}
+
+.btn-search-style {
+    background: #fff;
+    border: 1px solid #d6c2ad;
+    color: #8a7a6e;
+    padding: 10px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+/* 4. 實心按鈕樣式 (顏色填滿) */
+.btn-search-solid {
+    background: #d6c2ad; /* 🚀 使用外框的主色調填滿 */
+    color: #ffffff;      /* 文字改為白色 */
+    border: 1px solid #d6c2ad;
+    padding: 11px 35px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.btn-search-solid:hover {
+    background: #4f3827; /* 懸停時變深棕色，更有回饋感 */
+    border-color: #4f3827;
+    box-shadow: 0 4px 12px rgba(79, 56, 39, 0.2);
+}
+
+/* 搜尋結果區：沿用原本的 grid 樣式，確保卡片像圖 2 一樣 */
+.search-results-area {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* 狀態訊息：絕對不換行 */
+.status-msg-no-wrap {
+    color: #a09084;
+    font-size: 15px;
+    white-space: nowrap; /* 🚀 搜尋不到時的文字不換行 */
+    margin-top: 10px;
+}
+
+/* --- 6. 響應式相容 --- */
+.user-search-results {
+    display: grid;
+    gap: 10px;
+}
+
+.user-result-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) minmax(360px, 1.6fr) 160px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #eadfd2;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(79, 56, 39, 0.03);
+}
+
+.team-result-card {
+    grid-template-columns: minmax(260px, 0.9fr) minmax(420px, 1.7fr) minmax(86px, 0.3fr) 120px;
+    gap: 14px;
+}
+
+.user-result-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.user-result-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-result-meta {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.8fr) minmax(190px, 1.2fr);
+    gap: 14px;
+    min-width: 0;
+}
+
+.user-result-meta .info-row {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.team-result-card .info-row {
+    margin: 0;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.team-result-card .label {
+    min-width: auto;
+    margin-right: 8px;
+}
+
+.team-result-contest .val {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.team-result-members {
+    justify-content: flex-end;
+}
+
+.team-result-card .user-result-action {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.user-result-action {
+    width: auto;
+    padding: 9px 14px;
+}
+
+@media (max-width: 768px) {
+    .layout-manage {
+        grid-template-columns: 1fr;
+    }
+    .teams-management-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .team-application-notice {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+    .notice-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .team-manage-card {
+        min-height: auto;
+        padding: 22px;
+    }
+    .owned-action-row {
+        grid-template-columns: 1fr !important;
+    }
+    .manage-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #eadfd2;
+        padding: 20px;
+    }
+    .manage-content {
+        padding: 20px;
+    }
+    .search-control-row {
+        grid-template-columns: 1fr;
+    }
+    .search-filter-tabs {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .search-filter-btn {
+        flex: 1;
+    }
+    .user-result-card {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+    .team-result-card {
+        grid-template-columns: 1fr;
+    }
+    .user-result-meta {
+        grid-template-columns: 1fr;
+    }
+    .user-result-action {
+        width: 100%;
+    }
+}

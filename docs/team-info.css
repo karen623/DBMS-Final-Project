@@ -1,0 +1,553 @@
+/* =========================================
+   隊伍資訊頁 (team-info.html) 專用樣式
+   配合 create-team.css 共同使用
+   ========================================= */
+
+/* 區塊基礎設定 */
+.info-block {
+  background: #fff;
+  border: 1px solid #eadfd2;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+
+.info-block h3 {
+  margin: 0 0 14px;
+  color: #4f3827;
+  font-size: 16px;
+  border-bottom: 1px solid #f0ebe5;
+  padding-bottom: 10px;
+}
+
+/* 隊伍基本狀態區塊 (較特別的底色) */
+.status-block {
+  background: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-item {
+  font-size: 15px;
+  color: #3f342c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-item strong {
+  color: #5f4633;
+}
+
+.contest-detail-block {
+  background: #f7fbff;
+  border-color: #cfe1ef;
+}
+
+.contest-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contest-detail-grid div {
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(96,116,135,0.12);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.contest-detail-grid strong,
+.contest-detail-grid span {
+  display: block;
+}
+
+.contest-detail-grid strong {
+  color: #50616d;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.official-contest-button {
+  display: inline-flex;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
+/* 技能標籤 */
+.skills-tags {
+  display: inline-block;
+  background: #f5f0ea;
+  color: #6b4f3a;
+  border: 1px solid #e6ddd3;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 隊伍說明文字 */
+.desc-text {
+  line-height: 1.6;
+  color: #444;
+  white-space: pre-line; /* 讓斷行能正常顯示 */
+  margin: 0;
+  font-size: 15px;
+}
+
+/* 成員列表網格 */
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.member-list li {
+  background: #faf7f2;
+  border: 1px solid #e6ddd3;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: left;
+  color: #3f342c;
+  font-size: 14px;
+}
+
+.member-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.member-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fdfbf7 0%, #f5ece1 100%);
+  border: 2px solid #fff;
+  box-shadow: 0 6px 16px rgba(107, 79, 58, 0.12);
+  color: #6b4f3a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.member-avatar svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.member-info {
+  display: grid;
+  gap: 4px;
+}
+
+.member-info strong {
+  font-size: 15px;
+  color: #3f342c;
+}
+
+.member-info span {
+  color: #9a7d5f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.member-info p {
+  margin: 0;
+  color: #6f6359;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.step-link {
+  display: block;
+  padding: 10px;
+  border-bottom: 1px solid #f0ebe5;
+  color: #4f3827;
+  text-decoration: none;
+}
+
+.step-link:hover {
+  background: #fff7ec;
+}
+
+/* 申請加入區塊 (重點提示) */
+.application-block {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+#applyBtn.is-muted {
+  background: #d8d4cf;
+  border-color: #d8d4cf;
+  color: #7b6a59;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#applyBtn.is-member {
+  background: #5c748a;
+  border-color: #5c748a;
+  color: #ffffff;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.required-application-fields,
+.custom-question-fields {
+  grid-column: 1 / -1;
+}
+
+.required-application-fields {
+  border: 1px solid #eadfd2;
+  border-radius: 10px;
+  padding: 14px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.required-application-fields h4,
+.custom-question-fields h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #4f3827;
+}
+
+.required-application-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 700;
+  color: #3f342c;
+}
+
+.required-application-fields .full {
+  grid-column: 1 / -1;
+}
+
+#actionButtons {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0;
+}
+
+/* 針對申請表單內的題目顯示 */
+.application-question-item {
+  margin-bottom: 16px;
+}
+
+.application-question-item p {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: #3f342c;
+}
+
+/* 響應式微調 */
+@media (max-width: 560px) {
+  .info-block {
+    padding: 14px;
+  }
+  
+  .member-list {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .contest-detail-grid,
+  .required-application-fields,
+  .edit-team-form {
+    grid-template-columns: 1fr;
+  }
+  
+  #actionButtons {
+    flex-direction: column;
+  }
+  
+  #actionButtons .btn {
+    width: 100%;
+  }
+}
+.avatar-btn svg {
+  display: block;
+  color: #7b6a59;
+}
+
+.avatar-btn:hover svg {
+  color: #4f3827;
+}
+
+.avatar-btn:hover {
+  background: #f5f0ea;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#editTeamBtn {
+  flex-shrink: 0;
+}
+
+.edit-team-modal-content {
+  max-width: 560px;
+}
+
+.edit-team-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.edit-team-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #3f342c;
+  font-weight: 700;
+}
+
+.edit-team-form .full {
+  grid-column: 1 / -1;
+}
+
+.edit-team-form input,
+.edit-team-form textarea {
+  width: 100%;
+  border: 1px solid #d9d3ce;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.edit-team-form input:focus,
+.edit-team-form textarea:focus {
+  outline: 2px solid #d9a037;
+  border-color: #d9a037;
+}
+
+.edit-team-form .modal-footer {
+  grid-column: 1 / -1;
+}
+
+.team-info-alert-card {
+  text-align: center;
+  min-width: 320px;
+  padding: 36px 24px;
+}
+
+.team-info-alert-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.team-info-alert-icon.success {
+  background: #f3eadb;
+  color: #9a6a31;
+  border: 2px solid #d7b67f;
+}
+
+.team-info-alert-icon.error {
+  background: #fff0f0;
+  color: #c44747;
+  border: 2px solid #e09a9a;
+}
+
+.team-info-alert-card h3 {
+  margin: 0 0 12px;
+  color: #4f3827;
+  font-size: 22px;
+}
+
+.team-info-alert-card p {
+  color: #55483d;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.team-info-alert-card .btn {
+  width: 100%;
+  border-radius: 99px;
+  font-size: 16px;
+}
+
+.custom-modal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-content {
+  background: #fff; border-radius: 12px; width: 90%; max-width: 400px;
+  padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); animation: fadeIn 0.2s ease-out;
+}
+
+.modal-header { 
+  display: flex; justify-content: space-between; 
+  align-items: center; border-bottom: 1px solid #eee; 
+  padding-bottom: 10px; 
+}
+
+.modal-header h3 { 
+  margin: 0; color: #4f3827; font-size: 18px; 
+}
+
+.close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #aaa; }
+
+.close-btn:hover { color: #333; }
+
+.custom-modal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-content {
+  background: #fff; border-radius: 12px; width: 90%; max-width: 400px;
+  padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); animation: fadeIn 0.2s ease-out;
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+.modal-header h3 { margin: 0; color: #4f3827; font-size: 18px; }
+
+.close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #aaa; }
+
+.close-btn:hover { color: #333; }
+
+/* 👑 履歷按鈕直排清單 */
+.resume-buttons-list {
+  display: flex; flex-direction: column; gap: 10px; max-height: 240px; overflow-y: auto; padding: 5px 2px;
+}
+
+/* 單個履歷選項按鈕基本樣式 */
+.resume-item-btn {
+  background: #fbf9f6; border: 1px solid #eadfd2; border-radius: 8px; padding: 12px 15px;
+  text-align: left; font-size: 14px; color: #4f3827; cursor: pointer; transition: all 0.2s ease;
+  font-weight: 500; display: flex; align-items: center; gap: 8px;
+}
+
+.resume-item-btn:hover { background: #f4eee6; border-color: #caa77a; }
+
+.resume-item-btn.is-incomplete {
+  opacity: 0.62;
+  cursor: not-allowed;
+  background: #f3f1ee;
+  border-style: dashed;
+  color: #8a735e;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-item-btn.is-incomplete:hover {
+  background: #f3f1ee;
+  border-color: #eadfd2;
+}
+
+.resume-item-btn small {
+  font-size: 12px;
+  color: #a05a48;
+  font-weight: 700;
+}
+
+.resume-incomplete-note {
+  color: #a05a48;
+  background: #fff7f4;
+  border: 1px solid #e3c1b9;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 👑 當該份履歷被選取時的強烈視覺效果 */
+.resume-item-btn.selected {
+  background: #caa77a; color: white; border-color: #b59369; box-shadow: 0 2px 8px rgba(202,167,122,0.4);
+}
+
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
+
+.btn-modal-primary { background: #caa77a; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+/* 讓沒選取履歷前的確認按鈕呈現灰色停用狀態 */
+.btn-modal-primary:disabled { background: #ddd; color: #aaa; cursor: not-allowed; box-shadow: none; }
+
+.btn-modal-secondary { background: #f5f5f5; color: #666; border: 1px solid #ddd; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+
+@keyframes fadeIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* =========================================
+   7. 彈出視窗 (自訂 Modal 樣式)
+   ========================================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(58, 47, 37, 0.5); /* 帶有暖色調的半透明黑底 */
+  backdrop-filter: blur(4px); /* 讓背後的網頁模糊化，增加質感 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border-radius: 20px; /* 大圓角 */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  padding: 32px 24px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 確保彈窗裡面的按鈕不會因為失去舊的 btn class 而縮水 */
+.modal-card button {
+  padding: 12px 0;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.modal-card button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+/* 彈窗動畫特效 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
