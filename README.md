@@ -2,7 +2,7 @@
 
 > 找比賽、找隊友、組隊、完賽後互評，一站完成的大專競賽組隊平台。資料庫管理（DBMS）課程期末專案。
 
-**[線上展示](https://qianying-wu.github.io/DBMS-Final-Project/)**：點頁面底部的「用示範帳號進入」即可體驗（或以帳號 `demo`、密碼 `demo1234` 登入）。
+**[線上展示](https://karen623.github.io/DBMS-Final-Project/)**：點頁面底部的「用示範帳號進入」即可體驗（或以帳號 `demo`、密碼 `demo1234` 登入）。
 
 ![競賽首頁與個人化推薦](docs/screenshots/home.png)
 
@@ -196,7 +196,7 @@ erDiagram
 ### 2. 下載與安裝
 
 ```bash
-git clone https://github.com/qianying-wu/DBMS-Final-Project.git
+git clone https://github.com/karen623/DBMS-Final-Project.git
 cd DBMS-Final-Project
 pnpm install
 ```
@@ -340,4 +340,4 @@ npm run build:pages
 
 ## 貢獻者
 
-本專案由課程小組共同開發，詳見 [Contributors](https://github.com/qianying-wu/DBMS-Final-Project/graphs/contributors)。
+本專案由課程小組共同開發，此 repo 為 [qianying-wu/DBMS-Final-Project](https://github.com/qianying-wu/DBMS-Final-Project) 的 fork，原始開發紀錄詳見 [Contributors](https://github.com/qianying-wu/DBMS-Final-Project/graphs/contributors)。

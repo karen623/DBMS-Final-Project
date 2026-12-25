@@ -10,7 +10,7 @@
   const DEMO_USER_ID = 1;
   const DEMO_ACCOUNT = 'demo';
   const DEMO_PASSWORD = 'demo1234';
-  const REPO_URL = 'https://github.com/qianying-wu/DBMS-Final-Project';
+  const REPO_URL = 'https://github.com/karen623/DBMS-Final-Project';
 
   const ACTIVE = 'active', COMPLETED = 'completed', DISBANDED = 'disbanded';
   const ACCEPTED = '通過', PENDING = '申請中', OWNER = '建立人', MEMBER = '組員';
